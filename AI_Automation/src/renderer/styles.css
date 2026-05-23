@@ -1,0 +1,385 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --bg: #06111d;
+  --bg-elevated: rgba(10, 20, 34, 0.86);
+  --bg-soft: rgba(12, 26, 44, 0.72);
+  --border: rgba(131, 180, 255, 0.16);
+  --text: #e6f1ff;
+  --muted: #8ca3bf;
+  --accent: #60a5fa;
+  --accent-strong: #22d3ee;
+  --accent-warm: #f59e0b;
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.38);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(96, 165, 250, 0.18), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(34, 211, 238, 0.12), transparent 30%),
+    linear-gradient(160deg, #07111d 0%, #091724 55%, #050b12 100%);
+  color: var(--text);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  min-height: 100%;
+  gap: 24px;
+  padding: 24px;
+}
+
+.sidebar,
+.workspace {
+  min-width: 0;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.brand,
+.panel,
+.timeline,
+.hero,
+.stat-card,
+.hint,
+.comparison-card {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(16, 30, 50, 0.92), rgba(9, 18, 31, 0.9));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.brand__badge,
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: var(--accent-strong);
+}
+
+.brand h1,
+.hero h2,
+.timeline__header h3 {
+  margin: 12px 0 8px;
+  line-height: 1.05;
+}
+
+.brand h1 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+.brand p,
+.hero p,
+.hint,
+.timeline__header span,
+.field span,
+.stat-card span,
+.step-card__meta {
+  color: var(--muted);
+}
+
+.panel {
+  border-radius: 22px;
+  padding: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 14px;
+  color: var(--muted);
+}
+
+.toggle-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: #0ea5e9;
+}
+
+.field textarea,
+.field input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(4, 10, 20, 0.85);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 14px 16px;
+  outline: none;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.field textarea:focus,
+.field input:focus {
+  border-color: rgba(96, 165, 250, 0.72);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.16);
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+button {
+  flex: 1;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  background: rgba(10, 18, 31, 0.88);
+  border-radius: 14px;
+  padding: 13px 14px;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, opacity 160ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(96, 165, 250, 0.42);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+}
+
+button.ghost {
+  background: rgba(16, 24, 40, 0.72);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stat-card {
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.35rem;
+}
+
+.hint {
+  border-radius: 20px;
+  padding: 16px;
+  line-height: 1.6;
+}
+
+.workspace {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.compare-form {
+  display: grid;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.comparison-card {
+  border-radius: 24px;
+  padding: 20px;
+}
+
+.comparison-card h3 {
+  margin: 10px 0 12px;
+}
+
+.comparison-card__note {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.comparison-card--pass {
+  border-color: rgba(34, 197, 94, 0.34);
+}
+
+.comparison-card--fail {
+  border-color: rgba(248, 113, 113, 0.34);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.1fr;
+  gap: 18px;
+  border-radius: 28px;
+  padding: 24px;
+}
+
+.json-preview,
+.step-card__payload {
+  margin: 0;
+  border-radius: 18px;
+  background: rgba(3, 8, 16, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #bde0ff;
+  overflow: auto;
+}
+
+.json-preview {
+  padding: 18px;
+  min-height: 260px;
+  max-height: 360px;
+}
+
+.timeline {
+  border-radius: 28px;
+  padding: 24px;
+}
+
+.timeline__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.step-list {
+  display: grid;
+  gap: 14px;
+}
+
+.step-card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  border-radius: 22px;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(12, 20, 35, 0.95), rgba(8, 13, 24, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.step-card__index {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.18), rgba(34, 211, 238, 0.18));
+  color: #d9efff;
+  font-weight: 700;
+}
+
+.step-card__title {
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.step-card__meta {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  word-break: break-word;
+}
+
+.step-card__summary {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.step-card__payload {
+  margin-top: 12px;
+  padding: 14px;
+  max-height: 220px;
+}
+
+.empty-state {
+  border-radius: 22px;
+  padding: 28px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  color: var(--muted);
+  background: rgba(10, 18, 31, 0.4);
+}
+
+@media (max-width: 1100px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-grid,
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    padding: 16px;
+  }
+
+  .button-row,
+  .stats-grid {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .button-row {
+    display: grid;
+  }
+
+  .timeline,
+  .hero,
+  .brand,
+  .panel,
+  .comparison-card {
+    border-radius: 20px;
+  }
+}
